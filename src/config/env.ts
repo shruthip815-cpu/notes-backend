@@ -1,0 +1,22 @@
+import dotenv from 'dotenv'
+const result=dotenv.config()
+
+
+
+function requireEnv(variableName: string): string|never {
+    if (!process.env[variableName]) {
+        throw new Error(`Environment variable ${variableName} is not found`);
+    }
+
+    return process.env[variableName];
+}
+
+interface Env{
+    MONGO_URI:string
+}
+
+const ENV:Readonly<Env>={
+    MONGO_URI:requireEnv("MONGO_URI")
+}
+
+export default ENV  
