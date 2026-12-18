@@ -1,7 +1,7 @@
 import noteModel from "../models/notes.model.js";
 import type NoteModel from "../models/notes.model.js"
 import type { Note,NoteDocument } from "../types/notes.type.js";
-import type { Types } from 'mongoose';
+
 
 class NoteDao{
     private noteModel:typeof NoteModel
@@ -12,7 +12,7 @@ class NoteDao{
         const newNote=await this.noteModel.create(note)
         return newNote
     }
-    async getNoteById(id:String):Promise<NoteDocument|null>{
+    async getNoteById(id:string):Promise<NoteDocument|null>{
         const note=await this.noteModel.findById(id)
         return note
     }
@@ -34,7 +34,7 @@ class NoteDao{
         
         return note
     }
-    async notesCount():Promise<number|null>{
+    async notesCount():Promise<number>{
         const number=await this.noteModel.countDocuments();
         return number
     }

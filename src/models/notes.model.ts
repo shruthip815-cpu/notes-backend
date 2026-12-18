@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { title } from "node:process";
+
 
 export const noteSchema=new mongoose.Schema(
     {

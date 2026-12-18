@@ -33,17 +33,28 @@ export async function updateNoteController(req:Request<{id:string},{},Note>,res:
     const {title,content}=req.body
     const {id}=req.params
     const updatedNote=await NoteDao.updateNoteById(id,{title,content})
+    if(!updatedNote){
+        sendResponse(res,404,"Note not Found")
+        return
+    }
     sendResponse(res,200,"Note Updated",updatedNote)
 }
 
 export async function deleteNoteController(req:Request<{id:string},{},{}>,res:Response){
     const {id}=req.params
     const deleteNote=await NoteDao.deleteNoteById(id);
+    if(!deleteNote){
+        sendResponse(res,404,"Note not Found")
+        return
+    }
     sendResponse(res,200,"Note Deleted",deleteNote)
 }
 
 export async function searchNoteController(req:Request<{},{},{title:string}>,res:Response){
-    const {title}=req.body;
+    const title=req.query.title;
+    if (typeof title !== "string") {
+            throw new Error("Invalid title");
+    }
     const note=await NoteDao.searchNote(title);
     if(!note){
         sendResponse(res,404,"Note not Found")
